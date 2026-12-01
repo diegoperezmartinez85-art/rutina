@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Rutina V</title>
-<meta name="nx-build" content="202612011833">
+<meta name="nx-build" content="202612011836">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#e5383b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rutina V"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,7 +186,7 @@ function key(e,u){const A={...DEF,...e.A},B={...A,...e.B},o={};for(const k in A)
 let halo="";
 const ln=(p,q,c,w)=>{if(c==="H"){halo+=lnRaw(p,q,"var(--glow)",w+16);c="var(--fig)"}return lnRaw(p,q,c,w)};
 const lnRaw=(p,q,c,w)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-let strain=false;const head=p=>`<use href="${strain?"#cara2":"#cara"}" transform="translate(${p[0].toFixed(1)} ${(p[1]-6).toFixed(1)}) scale(.82)"/>`;
+let strain=false;const head=(p,r=0)=>`<use href="${strain?"#cara2":"#cara"}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(((r+540)%360)-180).toFixed(1)}) translate(0 -6) scale(.82)"/>`;
 const ci=(p,r,f,extra="")=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}" ${extra}/>`;
 function limbs(s,a1,a2,hand,bend){const e=hand?ik(s,hand,42,40,bend):add(s,42,a1);return[e,hand?hand:add(e,40,a2)]}
 function draw(e,u){
@@ -219,7 +219,7 @@ function draw(e,u){
     if(k.fx!=null){K=ik(H,[k.fx,270],52,52,1);A=[k.fx,270]}else{K=add(H,52,k.l1);A=add(K,52,k.l2)}
     const toe=k.toe?[A[0]+18,270]:add(A,18,(k.l2??0)+90);
     const [E,Wp]=limbs(S,k.a1,k.a2,k.hand,1);
-    body+=ln(H,K,cL,14)+ln(K,A,cL,13)+ln(A,toe,F,9)+ln(H,S,cT,22)+ln(S,N,F,9)+head(hc)+up(S,E,12,1)+fo(E,Wp,11,1);
+    body+=ln(H,K,cL,14)+ln(K,A,cL,13)+ln(A,toe,F,9)+ln(H,S,cT,22)+ln(S,N,F,9)+head(hc,180-k.t)+up(S,E,12,1)+fo(E,Wp,11,1);
     W=Wp;An=A;
   }
   for(const p of e.p){
